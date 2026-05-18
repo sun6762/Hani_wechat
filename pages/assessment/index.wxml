@@ -1,0 +1,42 @@
+<view class="safe-area page">
+  <view class="header glass-card">
+    <view class="header-badge">{{mode === 'reassess' ? 'Re-Check' : 'Assessment'}}</view>
+    <view class="header-title">{{title}}</view>
+    <view class="header-desc">{{subtitle}}</view>
+  </view>
+
+  <block wx:for="{{dimensions}}" wx:key="key">
+    <view class="question-card glass-card">
+      <view class="question-top">
+        <view>
+          <view class="question-title">{{item.name}}</view>
+          <view class="question-desc">{{item.question}}</view>
+        </view>
+        <view class="score-badge">{{item.score}} 分</view>
+      </view>
+
+      <slider
+        class="score-slider"
+        min="0"
+        max="10"
+        step="1"
+        value="{{item.score}}"
+        activeColor="{{item.themeColor}}"
+        backgroundColor="#efe8ff"
+        block-color="{{item.themeColor}}"
+        data-key="{{item.key}}"
+        bindchange="handleScoreChange"
+      />
+
+      <view class="score-marks">
+        <block wx:for="{{scoreLabels}}" wx:key="value">
+          <view class="score-mark">{{item.label}}</view>
+        </block>
+      </view>
+    </view>
+  </block>
+
+  <button class="submit-button pill-button" bindtap="handleSubmit">
+    {{mode === 'reassess' ? '保存新评分' : '完成评估'}}
+  </button>
+</view>

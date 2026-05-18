@@ -1,0 +1,107 @@
+<view wx:if="{{dimension}}" class="safe-area page">
+  <view
+    class="summary-card glass-card"
+    style="background: linear-gradient(135deg, {{dimension.themeColor}}22, #ffffff 72%);"
+  >
+    <view class="summary-top">
+      <view>
+        <view class="summary-badge">维度任务面板</view>
+        <view class="summary-title">{{dimension.name}}</view>
+        <view class="summary-desc">{{dimension.question}}</view>
+      </view>
+      <view class="summary-level">
+        <view class="summary-level-label">当前分数</view>
+        <view class="summary-level-value">{{currentScore}}</view>
+      </view>
+    </view>
+
+    <view class="coin-row">
+      <view class="coin-card">
+        <view class="coin-value">{{coins}}</view>
+        <view class="coin-label">累计金币</view>
+      </view>
+      <view class="coin-card">
+        <view class="coin-value">{{coinsToUpgrade}}</view>
+        <view class="coin-label">距离 +0.5 分</view>
+      </view>
+    </view>
+
+    <view class="progress-track">
+      <view
+        class="progress-fill"
+        style="width: {{progressPercent}}%; background: linear-gradient(90deg, {{dimension.themeColor}}, #ffd166);"
+      ></view>
+    </view>
+    <view class="progress-text">单个维度累计满 100 金币，即可提升 0.5 分。</view>
+  </view>
+
+  <view wx:if="{{rewardBurst}}" class="reward-burst">{{rewardBurst}}</view>
+
+  <view class="toolbar">
+    <view class="toolbar-title">今日挑战任务</view>
+    <button class="add-button" bindtap="openAddModal">新增自定义任务</button>
+  </view>
+
+  <block wx:for="{{tasks}}" wx:key="id">
+    <view class="task-card glass-card">
+      <view class="task-head">
+        <view class="task-tags">
+          <view class="difficulty-tag difficulty-{{item.difficulty}}">
+            {{item.difficultyLabel}}
+          </view>
+          <view class="coin-tag">{{item.reward}} 金币</view>
+        </view>
+        <view class="task-status {{item.todayStatus === 'completed' ? 'task-status-done' : ''}}">
+          {{item.todayStatus === 'completed' ? '今日已完成' : '待完成'}}
+        </view>
+      </view>
+
+      <view class="task-content">{{item.content}}</view>
+
+      <view class="task-actions">
+        <button
+          class="task-button task-button-edit"
+          data-task-id="{{item.id}}"
+          bindtap="openEditModal"
+        >
+          修改任务
+        </button>
+        <button
+          class="task-button task-button-done"
+          data-task-id="{{item.id}}"
+          bindtap="handleTaskComplete"
+        >
+          领取金币
+        </button>
+      </view>
+    </view>
+  </block>
+
+  <view wx:if="{{showEditor}}" class="mask">
+    <view class="editor-panel glass-card">
+      <view class="editor-title">{{editorTitle}}</view>
+      <textarea
+        class="editor-textarea"
+        maxlength="80"
+        placeholder="请输入任务内容"
+        value="{{editorContent}}"
+        bindinput="handleEditorContent"
+      />
+      <picker
+        mode="selector"
+        range="{{difficultyOptions}}"
+        range-key="label"
+        value="{{editorDifficultyIndex}}"
+        bindchange="handleDifficultyChange"
+      >
+        <view class="picker-field">
+          当前难度：{{difficultyOptions[editorDifficultyIndex].label}}（{{difficultyOptions[editorDifficultyIndex].value === 'easy' ? 2 : difficultyOptions[editorDifficultyIndex].value === 'medium' ? 3 : 4}} 金币）
+        </view>
+      </picker>
+      <view class="editor-actions">
+        <button class="editor-button editor-cancel" bindtap="closeEditor">取消</button>
+        <button class="editor-button editor-save" bindtap="saveTask">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

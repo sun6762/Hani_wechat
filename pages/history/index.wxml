@@ -1,0 +1,66 @@
+<view class="safe-area page">
+  <view class="header glass-card">
+    <view class="header-title">任务历史</view>
+    <view class="header-desc">按维度、日期、完成状态筛选你的成长记录。</view>
+  </view>
+
+  <view class="filters glass-card">
+    <picker
+      mode="selector"
+      range="{{dimensionOptions}}"
+      range-key="name"
+      value="{{dimensionIndex}}"
+      bindchange="handleDimensionFilter"
+    >
+      <view class="filter-item">
+        维度：{{dimensionOptions[dimensionIndex].name}}
+      </view>
+    </picker>
+
+    <picker
+      mode="selector"
+      range="{{statusOptions}}"
+      range-key="label"
+      value="{{statusIndex}}"
+      bindchange="handleStatusFilter"
+    >
+      <view class="filter-item">
+        状态：{{statusOptions[statusIndex].label}}
+      </view>
+    </picker>
+
+    <picker mode="date" value="{{filterDate}}" bindchange="handleDateFilter">
+      <view class="filter-item">
+        日期：{{filterDate || '选择日期'}}
+      </view>
+    </picker>
+
+    <button wx:if="{{filterDate}}" class="clear-button" bindtap="clearDateFilter">
+      清空日期
+    </button>
+  </view>
+
+  <view wx:if="{{filteredHistory.length}}" class="history-list">
+    <block wx:for="{{filteredHistory}}" wx:key="id">
+      <view class="history-card glass-card">
+        <view class="history-top">
+          <view class="history-dimension">{{item.dimensionName}}</view>
+          <view class="history-status {{item.status === 'completed' ? 'history-status-done' : ''}}">
+            {{item.status === 'completed' ? '已完成' : '未完成'}}
+          </view>
+        </view>
+        <view class="history-content">{{item.content}}</view>
+        <view class="history-meta">
+          <view>{{item.displayTime}}</view>
+          <view>{{item.coins}} 金币</view>
+          <view>{{item.difficulty === 'easy' ? '简单' : item.difficulty === 'medium' ? '中等' : '困难'}}</view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view wx:else class="empty-state glass-card">
+    <view class="empty-title">暂无符合条件的记录</view>
+    <view class="empty-desc">去完成今天的任务，第一条历史很快就会出现。</view>
+  </view>
+</view>

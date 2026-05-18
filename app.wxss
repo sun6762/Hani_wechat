@@ -1,0 +1,28 @@
+page {
+  min-height: 100%;
+  background:
+    linear-gradient(180deg, #fff7ed 0%, #fffdf8 34%, #fdf7ff 100%);
+  color: #2f243a;
+  font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+.safe-area {
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 32rpx;
+  box-shadow: 0 18rpx 48rpx rgba(127, 90, 240, 0.08);
+  border: 2rpx solid rgba(255, 255, 255, 0.7);
+}
+
+.pill-button {
+  border: none;
+  border-radius: 999rpx;
+}
+
+.pill-button::after {
+  border: none;
+}

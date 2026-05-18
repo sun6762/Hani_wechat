@@ -1,0 +1,105 @@
+<view class="safe-area page">
+  <view class="hero-panel glass-card">
+    <view class="hero-top">
+      <view>
+        <view class="hero-badge">Hani 自律宇宙</view>
+        <view class="hero-title">把每一次完成，都变成成长经验值</view>
+      </view>
+      <view class="hero-level">
+        <view class="hero-level-label">平均自律值</view>
+        <view class="hero-level-score">{{averageScore}}</view>
+      </view>
+    </view>
+
+    <view class="hero-slogan">“{{slogan}}”</view>
+
+    <view class="hero-stats">
+      <view class="hero-stat">
+        <view class="hero-stat-value">{{assessedCount}} / 6</view>
+        <view class="hero-stat-label">已评估维度</view>
+      </view>
+      <view class="hero-stat">
+        <view class="hero-stat-value">{{totalCoins}}</view>
+        <view class="hero-stat-label">累计金币</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="radar-panel glass-card">
+    <view class="section-head">
+      <view class="section-title">成长雷达图</view>
+      <view class="section-desc">6 大维度会随着金币累计逐步成长</view>
+    </view>
+    <canvas
+      id="radarCanvas"
+      canvas-id="radarCanvas"
+      type="2d"
+      class="radar-canvas"
+    ></canvas>
+  </view>
+
+  <view class="action-row">
+    <button class="action-button ghost-button" bindtap="goToReassessment">
+      重新评估
+    </button>
+    <button class="action-button primary-button" bindtap="goToHistory">
+      任务历史
+    </button>
+  </view>
+
+  <view class="section-head card-head">
+    <view class="section-title">维度冒险入口</view>
+    <view class="section-desc">点击卡片即可挑战任务并领取金币</view>
+  </view>
+
+  <view class="dimension-grid">
+    <block wx:for="{{dimensions}}" wx:key="key">
+      <view
+        class="dimension-card glass-card"
+        style="background: linear-gradient(160deg, {{item.themeColor}}22, #ffffff 60%);"
+        data-key="{{item.key}}"
+        bindtap="handleDimensionTap"
+      >
+        <view class="dimension-head">
+          <view class="dimension-dot" style="background: {{item.themeColor}};"></view>
+          <view class="dimension-name">{{item.name}}</view>
+          <view class="dimension-tag" style="color: {{item.themeColor}};">
+            {{item.assessed ? 'Lv.' + item.level : '待评估'}}
+          </view>
+        </view>
+        <view class="dimension-question">{{item.question}}</view>
+        <view class="dimension-score-row">
+          <view class="dimension-score">
+            {{item.assessed ? item.currentScore + ' 分' : '点击开始评估'}}
+          </view>
+          <view class="dimension-coins">{{item.coins}} 金币</view>
+        </view>
+        <view class="progress-track">
+          <view
+            class="progress-fill"
+            style="width: {{item.progressPercent}}%; background: linear-gradient(90deg, {{item.themeColor}}, #ffd166);"
+          ></view>
+        </view>
+        <view class="progress-text">
+          距离下次 +0.5 分还差 {{item.coinsToUpgrade}} 金币
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view wx:if="{{showOnboarding}}" class="mask" catchtap="noop">
+    <view class="intro-modal glass-card">
+      <view class="intro-badge">首次进入</view>
+      <view class="intro-title">欢迎来到 Hani</view>
+      <view class="intro-desc">
+        先完成 6 大维度初始评估，你会得到属于自己的成长雷达图。也可以先跳过，之后按维度逐步开启。
+      </view>
+      <button class="pill-button intro-primary" bindtap="goToInitialAssessment">
+        立即评估
+      </button>
+      <button class="pill-button intro-secondary" bindtap="handleSkipAssessment">
+        稍后再说
+      </button>
+    </view>
+  </view>
+</view>
